@@ -53,6 +53,7 @@ osThreadId ledTaskHandle;
 osThreadId servoTaskHandle;
 osThreadId controlTaskHandle;
 osThreadId plotterTaskHandle;
+osThreadId uartTaskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -65,6 +66,7 @@ extern void led_task(void const * argument);
 extern void servo_task(void const * argument);
 extern void control_task(void const * argument);
 extern void plotter_task(void const * argument);
+extern void uart_task(void const * argument);
 
 extern void MX_USB_DEVICE_Init(void);
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
@@ -120,11 +122,11 @@ void MX_FREERTOS_Init(void) {
   osThreadDef(buzzerTask, buzzer_task, osPriorityNormal, 0, 128);
   buzzerTaskHandle = osThreadCreate(osThread(buzzerTask), NULL);
 
- /* definition and creation of ledTask */
+  /* definition and creation of ledTask */
   osThreadDef(ledTask, led_task, osPriorityNormal, 0, 128);
   ledTaskHandle = osThreadCreate(osThread(ledTask), NULL);
 
- /* definition and creation of servoTask */
+  /* definition and creation of servoTask */
   osThreadDef(servoTask, servo_task, osPriorityNormal, 0, 128);
   servoTaskHandle = osThreadCreate(osThread(servoTask), NULL);
 
@@ -135,6 +137,10 @@ void MX_FREERTOS_Init(void) {
   /* definition and creation of plotterTask */
   osThreadDef(plotterTask, plotter_task, osPriorityNormal, 0, 128);
   plotterTaskHandle = osThreadCreate(osThread(plotterTask), NULL);
+
+  /* definition and creation of uartTask */
+  osThreadDef(uartTask, uart_task, osPriorityNormal, 0, 128);
+  uartTaskHandle = osThreadCreate(osThread(uartTask), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */

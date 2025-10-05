@@ -23,7 +23,7 @@ extern sp::RM_Motor motor_3508_4;
 sp::Plotter plotter(&huart1);
 extern sp::SuperCap super_cap;
 extern float Pa;
-extern float P;
+extern float Pe;
 extern sp::PM02 pm02;
 
 // float dt = 0.01f;
@@ -38,7 +38,8 @@ extern sp::PID motor_3508_20;
 extern sp::PID motor_3508_30;
 extern sp::PID motor_3508_40;
 extern float vy;
-extern sp::Mecanum car;  //(0.077, 0.185, 0.165, false, false, false, false);
+extern sp::Mecanum car;
+extern float Pmax;
 
 //Pa = super_cap.power_out - super_cap.power_in;
 
@@ -54,8 +55,8 @@ extern "C" void plotter_task()
     // plotter.plot(remote.ch_lh, motor_3508_30.out);
     //plotter.plot(remote.ch_lh, motor_3508_40.out);
 
-   // plotter.plot(Pa, P, super_cap.power_in, pm02.power_heat.buffer_energy, super_cap.power_out);
-    plotter.plot(Pa,P);
-    osDelay(10);  // 100Hz
+    //plotter.plot( super_cap.power_in, super_cap.power_out);
+    plotter.plot(Pa, Pe, Pmax);
+    osDelay(1);  // 100Hz
   }
 }

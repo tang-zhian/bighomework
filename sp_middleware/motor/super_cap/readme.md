@@ -29,7 +29,7 @@ supercap.read(can_1.rx_data, stamp_ms);
 ### write
 ```cpp
 supercap.write(
-    can_1.tx_data, pm02.robot_status.chassis_power_limit, pm02.power_heat.buffer_energy,
+   can_1.tx_data, pm02.robot_status.chassis_power_limit, pm02.power_heat.buffer_energy,
     pm02.robot_status.power_management_chassis_output);
 ```
 
