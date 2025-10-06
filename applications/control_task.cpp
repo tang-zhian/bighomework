@@ -51,6 +51,7 @@ float out_20 = 0.0;
 float out_30 = 0.0;
 float out_40 = 0.0;
 float vm = 5;
+float wm = 2;
 
 float vx = 0;
 float vy = 0;
@@ -111,7 +112,7 @@ extern "C" void control_task()
     if (remote.sw_r == sp::DBusSwitchMode::MID) {
       vy = -vm * (remote.ch_lh);
       vx = vm * (remote.ch_lv);
-      wz = -vm * (remote.ch_rh);  //注意一下单位，rad,m
+      wz = -wm * (remote.ch_rh);  //注意一下单位，rad,m
 
       car.calc(vx, vy, wz);
       motor_3508_10.calc(car.speed_rf, motor_3508_1.speed);  //调用
