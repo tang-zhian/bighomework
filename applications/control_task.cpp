@@ -51,7 +51,7 @@ float out_20 = 0.0;
 float out_30 = 0.0;
 float out_40 = 0.0;
 float vm = 4;
-float wm = 2;
+float wm = 7;
 
 float vx = 0;
 float vy = 0;
@@ -151,20 +151,26 @@ extern "C" void control_task()
         Pa = -super_cap.power_out + super_cap.power_in;
       }
       else if (remote.sw_l == sp::DBusSwitchMode::UP) {  //左档上
-        //电容放电
+                                                         //电容放电
 
-        if (Pe > 120.0f) {
-          float t1 = (motor_3508_1.speed) * (out10) + (motor_3508_2.speed) * (out20) +
-                     (motor_3508_3.speed) * (out30) + (motor_3508_4.speed) * (out40);
+        float t1 = (motor_3508_1.speed) * (out10) + (motor_3508_2.speed) * (out20) +
+                   (motor_3508_3.speed) * (out30) + (motor_3508_4.speed) * (out40);
 
-          float t2 = (out10) * (out10) + (out20) * (out20) + (out30) * (out30) + (out40) * (out40);
-          float t3 = (motor_3508_1.speed) * (motor_3508_1.speed) +
-                     (motor_3508_2.speed) * (motor_3508_2.speed) +
-                     (motor_3508_3.speed) * (motor_3508_3.speed) +
-                     (motor_3508_4.speed) * (motor_3508_4.speed);
-          //要调k值来拟合
-
+        float t2 = (out10) * (out10) + (out20) * (out20) + (out30) * (out30) + (out40) * (out40);
+        float t3 = (motor_3508_1.speed) * (motor_3508_1.speed) +
+                   (motor_3508_2.speed) * (motor_3508_2.speed) +
+                   (motor_3508_3.speed) * (motor_3508_3.speed) +
+                   (motor_3508_4.speed) * (motor_3508_4.speed);
+        //要调k值来拟合
+        if (Pe > 120.0f && super_cap.voltage > 3.0f) {  //电容有电
           float k = (-t1 + sqrt(t1 * t1 - 4 * k1 * t2 * (k2 * t3 + k3 - 120))) / (2 * k1 * t2);
+          out10 = out10 * k;
+          out20 = out20 * k;
+          out30 = out30 * k;
+          out40 = out40 * k;
+        }
+        else if (Pe > 120.0f && super_cap.voltage <= 3.0f) {  //电容耗尽，不超pm20中上限
+          float k = (-t1 + sqrt(t1 * t1 - 4 * k1 * t2 * (k2 * t3 + k3 - 80))) / (2 * k1 * t2);
           out10 = out10 * k;
           out20 = out20 * k;
           out30 = out30 * k;

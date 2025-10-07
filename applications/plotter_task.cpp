@@ -31,7 +31,7 @@ extern "C" void plotter_task()
 {
   while (true) {
     // plotter.plot(car.speed_rr,car.speed_lr,car.speed_rf,car.speed_lf);
-    //plotter.plot(car.speed_lf, motor_3508_2.speed);
+    plotter.plot(car.speed_lf, motor_3508_2.speed);
     //plotter.plot(remote.ch_lh, motor_3508_3.speed);
     //plotter.plot(remote.ch_lh, motor_3508_4.speed);
     // plotter.plot(remote.ch_lh, motor_3508_10.out);
@@ -40,7 +40,7 @@ extern "C" void plotter_task()
     //plotter.plot(remote.ch_lh, motor_3508_40.out);
 
     //plotter.plot( super_cap.power_in, super_cap.power_out);
-    plotter.plot(Pa, Pe, pm02.robot_status.chassis_power_limit);
+    //plotter.plot(Pa, Pe, pm02.robot_status.chassis_power_limit,120.0);
     osDelay(10);  // 100Hz
   }
 }
